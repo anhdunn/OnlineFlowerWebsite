@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floral Bliss</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:white;
+}
+
+.navbar{
+    background:#795548;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-weight:bold;
+    font-size:20px;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav-actions button{
+    padding:6px 12px;
+    margin-left:8px;
+    border:none;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:12px;
+}
+
+.signup-btn{
+    padding:6px 12px;
+    margin-left:8px;
+    border-radius:4px;
+    font-size:12px;
+    text-decoration:none;
+    background:white;
+    color:#a4401c;
+    display:inline-block;
+}
+
+.signin-btn{
+    padding:6px 12px;
+    margin-left:8px;
+    border-radius:4px;
+    font-size:12px;
+    text-decoration:none;
+    background:#a4401c;
+    color:white;
+    display:inline-block;
+}
+
+
+.container{
+    display:flex;
+    padding:30px 40px;
+    gap:30px;
+}
+
+.content{
+    flex:3;
+}
+
+.search-bar{
+    margin-bottom:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.search-bar input{
+    width:50%;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.section-title{
+    color:#a4401c;
+    font-weight:bold;
+    font-style: italic;     
+    font-size:28px;        
+    margin-bottom:15px;
+}
+
+.products{
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    width:200px;
+    border-radius:6px;
+    padding:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+.card h4{
+    font-size:14px;
+    margin:8px 0;
+}
+
+.card button{
+    background:#8d6e63;
+    color:white;
+    border:none;
+    padding:6px 15px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.sidebar{
+    flex:1;
+}
+
+.filter-box{
+    background:white;
+    padding:15px;
+    border-radius:6px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.filter-box h4{
+    margin-bottom:10px;
+}
+
+.filter-box select{
+    width:100%;
+    padding:6px;
+    margin-bottom:10px;
+}
+
+.filter-box button{
+    width:100%;
+    padding:6px;
+    background:#9d7e73;
+    color:white;
+    border:none;
+}
+
+.chatbox{
+    position:fixed;
+    bottom:90px;
+    right:30px;
+    width:250px;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+    overflow:hidden;
+}
+
+.chat-header{
+    background:#fbbaba;
+    padding:10px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.chat-body{
+    padding:10px;
+    font-size:12px;
+}
+
+.chat-body button{
+    width:100%;
+    margin-top:5px;
+    padding:6px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    background:#e9ecef;
+}
+
+.chat-footer{
+    border-top:1px solid #ddd;
+    padding:6px;
+}
+
+.chat-footer input{
+    width:100%;
+    padding:6px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.footer{
+    background:#eee;
+    text-align:center;
+    padding:30px;
+    margin-top:60px;
+}
+
+.footer-links{
+    margin-bottom:10px;
+}
+
+.footer-links a{
+    margin:0 10px;
+    text-decoration:none;
+    color:#333;
+    font-size:14px;
+}
+
+.copyright{
+    background:#795548;
+    color:white;
+    padding:10px;
+    text-align:center;
+    font-size:12px;
+}
+
+.show-more{
+    display:block;
+    text-align:right;
+    font-size:12px;
+    color:#a4401c;
+    cursor:pointer;
+    margin-bottom:5px;
+    text-decoration:none;
+}
+
+.show-more:hover{
+    text-decoration:underline;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:15px; 
+}
+
+.cart-icon{
+    font-size:18px;
+    text-decoration:none;
+    color:white;
+}
+
+.user-email{
+    color:white;
+    font-size:14px;
+}
+
+.logout-btn{
+    padding:6px 12px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    background:white;
+    color:#a4401c;
+    font-size:12px;
+    transition:0.2s;
+}
+
+.logout-btn:hover{
+    background:#f5f5f5;
+}
+
+.dropdown{
+    position:relative;
+    cursor:pointer;
+}
+
+.dropdown-toggle{
+    color:white;
+    font-size:14px;
+}
+
+.dropdown-menu{
+    position:absolute;
+    top:30px;
+    left:0;
+    background:white;
+    min-width:180px;
+    border-radius:6px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    display:none;
+    z-index:1000;
+}
+
+.dropdown-menu div{
+    padding:10px;
+    font-size:14px;
+    color:#333;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.dropdown-menu div:hover{
+    background:#f5f5f5;
+}
+
+.cart-icon{
+    position:relative;
+    font-size:20px;
+    text-decoration:none;
+    color:white;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    color:white;
+    font-size:11px;
+    padding:2px 6px;
+    border-radius:50%;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">FLORAL BLISS</div>
+
+    <div class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="about-us.html">About us</a>
+        <div class="dropdown">
+            <div class="dropdown-toggle" id="categoryToggle">
+                Flower Categories ▼
+            </div>
+            <div class="dropdown-menu" id="categoryMenu"></div>
+        </div>
+        <a href="contact-us.html">Contact us</a>
+    </div>
+
+    <div class="nav-actions" id="navActions">
+        <a href="signup.html" class="signup-btn">Sign up</a>
+        <a href="signin.html" class="signin-btn">Sign in</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="content">
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+        </div>
+
+        <div class="section-title">BEST SELLER</div>
+
+        <div class="products" id="product-list"></div>
+    </div>
+
+    <div class="sidebar">
+        <div class="filter-box">
+            <h4>TƯ VẤN CHỌN HOA</h4>
+
+            <select id="categorySelect">
+                <option value="">Tất cả danh mục</option>
+            </select>
+
+            <select id="priceSelect">
+                <option value="">Tất cả mức giá</option>
+                <option value="0-300000">Dưới 300.000</option>
+                <option value="300000-500000">300.000 - 500.000</option>
+                <option value="500000-1000000">Trên 500.000</option>
+            </select>
+
+            <button id="filterBtn">Find</button>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="footer">
+    <div class="footer-links">
+        <a href="homepage.html">Home</a>
+        <a href="about-us.html">About us</a>
+        <a href="#">Services</a>
+        <a href="contact-us.html">Contact us</a>
+    </div>
+</div>
+
+<div class="copyright">
+    Copyright © 2026 Website. All rights reserved.
+</div>
+
+</body>
+</html>
+
+<script>
+let allFlowers = [];
+
+fetch('http://localhost:3000/flowers')
+    .then(response => response.json())
+    .then(data => {
+        allFlowers = data;
+        renderFlowers(allFlowers);
+    })
+    .catch(error => console.error('Error:', error));
+
+
+fetch('http://localhost:3000/categories')
+    .then(res => res.json())
+    .then(categories => {
+        const categorySelect = document.getElementById('categorySelect');
+
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat.category_id;
+            option.textContent = cat.category_name;
+            categorySelect.appendChild(option);
+        });
+    });
+
+
+function renderFlowers(flowers) {
+    const productList = document.getElementById('product-list');
+    productList.innerHTML = "";
+
+    flowers.forEach(flower => {
+        if (flower.is_active && flower.quantity > 0) {
+
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            card.innerHTML = `
+                <img src="${flower.image}" alt="${flower.flower_name}">
+                <h4>${flower.flower_name}</h4>
+                <a href="flower-detail.html?id=${flower.flower_id}" class="show-more">
+                    Show more →
+                </a>
+                <p>${Number(flower.price).toLocaleString()} VND</p>
+                <button>Buy</button>
+            `;
+
+            productList.appendChild(card);
+        }
+    });
+}
+
+
+document.getElementById('filterBtn').addEventListener('click', function () {
+
+    const categoryId = document.getElementById('categorySelect').value;
+    const priceRange = document.getElementById('priceSelect').value;
+
+    let filtered = allFlowers;
+
+    // LỌC THEO DANH MỤC
+    if (categoryId) {
+        filtered = filtered.filter(f => f.category_id == categoryId);
+    }
+
+    // LỌC THEO GIÁ
+    if (priceRange) {
+        const [min, max] = priceRange.split('-').map(Number);
+
+        filtered = filtered.filter(f => {
+            if (max) {
+                return f.price >= min && f.price <= max;
+            } else {
+                return f.price >= min;
+            }
+        });
+    }
+
+    renderFlowers(filtered);
+});
+
+
+//dropdown 
+const categoryToggle = document.getElementById("categoryToggle");
+const categoryMenu = document.getElementById("categoryMenu");
+
+categoryToggle.addEventListener("click", () => {
+    categoryMenu.style.display =
+        categoryMenu.style.display === "block" ? "none" : "block";
+});
+
+// đóng dropdown khi click ra ngoài
+document.addEventListener("click", function(e){
+    if(!categoryToggle.contains(e.target) && !categoryMenu.contains(e.target)){
+        categoryMenu.style.display = "none";
+    }
+});
+
+//load category cho dropdown 
+fetch('http://localhost:3000/categories')
+    .then(res => res.json())
+    .then(categories => {
+
+        categoryMenu.innerHTML = "";
+
+        categories.forEach(cat => {
+            const item = document.createElement("div");
+            item.textContent = cat.category_name;
+
+            item.addEventListener("click", () => {
+                categoryMenu.style.display = "none";
+
+                // lọc hoa theo category
+                const filtered = allFlowers.filter(f =>
+                    f.category_id == cat.category_id
+                );
+
+                renderFlowers(filtered);
+            });
+
+            categoryMenu.appendChild(item);
+        });
+
+    })
+    .catch(err => console.error(err));
+
+//signin
+const navActions = document.getElementById("navActions");
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+    navActions.innerHTML = `
+        <div class="user-box">
+            <a href="cart.html" class="cart-icon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <span class="user-email">${user.email}</span>
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
+        </div>
+    `;
+    updateCartCount();
+}
+
+function logout(){
+    localStorage.removeItem("user");
+    window.location.reload();
+}
+
+//update sluong cart 
+function updateCartCount(){
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartCount = document.getElementById("cartCount");
+
+    if(cart.length > 0){
+        cartCount.style.display = "block";
+        cartCount.innerText = cart.length;
+    }else{
+        cartCount.style.display = "none";
+    }
+}
+
+
+
+</script>
